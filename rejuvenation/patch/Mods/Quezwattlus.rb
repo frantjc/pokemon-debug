@@ -2,7 +2,7 @@ class Pokedex
   alias :quezwattlus_refreshDex :refreshDex unless method_defined?(:quezwattlus_refreshDex)
 
   def refreshDex(forceRefresh = false)
-    astronite_refreshDex(forceRefresh)
+    quezwattlus_refreshDex(forceRefresh)
     [:AMPERINCUS, :QUEZWATTLUS].each do |species|
       next unless @dexList&.has_key?(species)
       @dexList[species].forms.each do |formName, formData|
