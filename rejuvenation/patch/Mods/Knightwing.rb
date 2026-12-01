@@ -99,17 +99,13 @@ ModCacheInjection.hook(:pkmn) {
       :BattlerShadowSize => 33,
       :BattlerShadowX => 0,
     },
+  })
 
-    "Attack Forme" => {
-      :BaseStats => [110, 140, 70, 140, 70, 70],
-      :EVs => [0, 2, 0, 1, 0, 0],
-      :BattlerPlayerX => 0,
-      :BattlerPlayerY => 11,
-      :BattlerEnemyX => 0,
-      :BattlerEnemyY => 11,
-      :BattlerShadowSize => 33,
-      :BattlerShadowX => 0,
-    },
+  # MonData does not inherit missing attributes from the base form, so a
+  # sparse form hash leaves GrowthRate, BaseEXP, dexnum, name, etc. nil.
+  ModCacheInjection.createNewForm(:KNIGHTWING, "Attack Forme", 1, {
+    :BaseStats => [110, 140, 70, 140, 70, 70],
+    :EVs => [0, 2, 0, 1, 0, 0],
   })
 
   $cache.pkmn[:KNIGHTWING].pokemonData.each_value do |formData|
